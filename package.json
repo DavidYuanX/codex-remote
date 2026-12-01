@@ -10,7 +10,7 @@
   "scripts": {
     "build": "node scripts/generate-build-info.mjs && pnpm --filter @codex-remote/protocol build && pnpm --filter @codex-remote/server build && pnpm --filter @codex-remote/launcher build && pnpm --filter @codex-remote/connector build && pnpm --filter @codex-remote/web build",
     "test": "pnpm --filter @codex-remote/server test && pnpm --filter @codex-remote/connector test && pnpm --filter @codex-remote/launcher test",
-    "typecheck": "pnpm -r typecheck",
+    "typecheck": "pnpm --filter @codex-remote/protocol build && pnpm -r typecheck",
     "dev:server": "pnpm --filter @codex-remote/server dev",
     "dev:web": "pnpm --filter @codex-remote/web dev",
     "dev:connector": "pnpm --filter @codex-remote/connector dev",
