@@ -33,7 +33,7 @@ Codex Remote 是一个自托管的 Codex 远程控制框架：Relay 负责认证
 
 ## 界面预览
 
-截图使用演示数据；账号、设备名、会话标题、路径和命令均已替换或打码。
+截图中的账号、设备名、会话标题、路径、日志和命令均已打码处理。
 
 ### PC 端
 
@@ -45,7 +45,7 @@ Codex Remote 是一个自托管的 Codex 远程控制框架：Relay 负责认证
 
 移动端会自动切换到单栏会话界面，可查看输出、处理审批并继续发送消息，也可以安装为 PWA。
 
-<img src="docs/screenshots/mobile-workspace.png" alt="Codex Remote 移动端界面" width="390" />
+<img src="docs/screenshots/mobile-workspace.png" alt="Codex Remote 移动端界面" width="302" />
 
 ## 架构
 
