@@ -31,21 +31,13 @@ Codex Remote 是一个自托管的 Codex 远程控制框架：Relay 负责认证
 - 团队成员之间可以显式共享设备或单个会话
 - 把已有任务交接给另一台工作机继续处理
 
-## 界面预览
+## 为什么做 Codex Remote
 
-截图中的账号、设备名、会话标题、路径、日志和命令均已打码处理。
+Codex 很适合执行长任务，但任务运行后，人往往不能一直守在电脑前。实际使用中最常见的阻塞是：需要查看实时输出、确认一条命令、补充上下文，或者打开终端检查现场，而远程桌面和 SSH 都无法提供完整的 Codex 会话、审批和工具调用视图。
 
-### PC 端
+Codex Remote 因此把工作机上的 Codex 会话抽象成一个可远程访问的控制层。它不是 AI 聊天客户端，也不是云端 Agent 编排平台：Relay 负责认证和路由，Connector 在工作机上主动出站连接，并通过 stdio 管理官方 codex app-server。
 
-左侧管理设备与最近会话，中间查看 Codex 的流式输出、工具调用和命令审批，底部可以继续输入任务或切换模型和审批策略。
-
-![Codex Remote PC 界面](docs/screenshots/pc-workspace.png)
-
-### H5 / 移动端
-
-移动端会自动切换到单栏会话界面，可查看输出、处理审批并继续发送消息，也可以安装为 PWA。
-
-<img src="docs/screenshots/mobile-workspace.png" alt="Codex Remote 移动端界面" width="302" />
+目标是让用户离开工位后仍能继续处理任务，同时不要求工作机开放公网入站端口。
 
 ## 架构
 
