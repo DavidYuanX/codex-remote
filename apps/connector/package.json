@@ -1,0 +1,25 @@
+{
+  "name": "@codex-remote/connector",
+  "version": "0.4.19",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "codex-remote-connector": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "node ../../scripts/generate-build-info.mjs && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@codex-remote/protocol": "workspace:*",
+    "node-pty": "^1.1.0",
+    "ws": "^8.18.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.18.0"
+  }
+}

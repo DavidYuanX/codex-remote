@@ -1,0 +1,8 @@
+{
+  "version": "0.4.19",
+  "commit": "unknown",
+  "builtAt": "1970-01-01T00:00:00Z",
+  "protocolVersion": 1,
+  "minConnectorVersion": "0.4.0",
+  "minSelfUpdateVersion": "0.4.0"
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#050505" />
+    <meta name="description" content="从手机或浏览器远程查看并控制 Codex 会话" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+    <title>Codex Remote</title>
+    <style>
+      html, body {
+        height: 100%;
+        min-height: 100%;
+        margin: 0;
+        overflow: hidden;
+        overscroll-behavior: none;
+        background: #050505;
+      }
+      #root { height: 100%; min-height: 0; }
+      .boot-fallback {
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 12px;
+        min-height: 100svh;
+        padding: 24px;
+        box-sizing: border-box;
+        color: #f1f1f3;
+        background: #050505;
+        font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        text-align: center;
+      }
+      .boot-fallback strong { font-size: 15px; font-weight: 600; }
+      .boot-fallback span { color: #85858c; font-size: 12px; }
+      .boot-fallback a { color: #d7d7dc; font-size: 12px; }
+      .boot-spinner {
+        width: 24px;
+        height: 24px;
+        border: 2px solid #29292d;
+        border-top-color: #e8e8ea;
+        border-radius: 50%;
+        animation: boot-spin 800ms linear infinite;
+      }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="boot-fallback">
+        <div class="boot-spinner" aria-hidden="true"></div>
+        <strong>正在加载 Codex Remote</strong>
+        <span>网络较慢时首次打开可能需要几秒</span>
+        <a href="/">重新加载</a>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

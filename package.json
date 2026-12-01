@@ -1,0 +1,28 @@
+{
+  "name": "codex-remote",
+  "version": "0.4.19",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.15.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "node scripts/generate-build-info.mjs && pnpm --filter @codex-remote/protocol build && pnpm --filter @codex-remote/server build && pnpm --filter @codex-remote/launcher build && pnpm --filter @codex-remote/connector build && pnpm --filter @codex-remote/web build",
+    "test": "pnpm --filter @codex-remote/server test && pnpm --filter @codex-remote/connector test && pnpm --filter @codex-remote/launcher test",
+    "typecheck": "pnpm -r typecheck",
+    "dev:server": "pnpm --filter @codex-remote/server dev",
+    "dev:web": "pnpm --filter @codex-remote/web dev",
+    "dev:connector": "pnpm --filter @codex-remote/connector dev",
+    "start:server": "pnpm --filter @codex-remote/server start",
+    "start:connector": "pnpm --filter @codex-remote/connector start",
+    "version:bump": "node scripts/bump-version.mjs",
+    "release:check": "pnpm --filter @codex-remote/protocol build && pnpm -r typecheck && pnpm test && pnpm build",
+    "release:check-version": "node scripts/check-release-version.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}
